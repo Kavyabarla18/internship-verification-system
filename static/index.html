@@ -1,0 +1,698 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internship Verification System</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ==========================================
+   INTERNVERIFY AI
+   HYBRID ENTERPRISE DESIGN SYSTEM
+   ========================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-2: #edf2f9;
+
+  --ink: #142238;
+  --muted: #64748b;
+
+  --primary: #1769e8;
+  --primary-hover: #0955ca;
+  --cyan: #32bce9;
+
+  --border: #e1e8f1;
+  --shadow: 0 10px 35px rgba(20, 45, 80, .07);
+}
+
+/* Full dark mode when existing theme button is clicked */
+
+body.dark {
+  color-scheme: dark;
+
+  --bg: #0a1424;
+  --surface: #111f33;
+  --surface-2: #182940;
+
+  --ink: #f2f6ff;
+  --muted: #a1b1c8;
+
+  --primary: #287cff;
+  --primary-hover: #4a91ff;
+
+  --border: rgba(160, 185, 215, .16);
+  --shadow: 0 12px 35px rgba(0, 0, 0, .22);
+}
+
+/* ==========================================
+   GLOBAL
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+
+  transition: background .3s, color .3s;
+}
+
+a {
+  color: inherit;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+
+  padding: 16px 6%;
+
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 15px rgba(20, 40, 70, .04);
+}
+
+body.dark nav {
+  background: rgba(10, 20, 36, .92);
+}
+
+nav b {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+  color: var(--ink);
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+nav a:first-of-type {
+  margin-left: auto;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+
+  padding: 11px 19px;
+
+  color: #fff;
+  background: var(--primary);
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: all .22s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(23, 105, 232, .2);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+#theme {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+/* ==========================================
+   HERO — DARK FUTURISTIC SECTION
+   ========================================== */
+
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 440px;
+  padding: 90px 8% 85px;
+
+  color: #f5f8ff;
+  text-align: left;
+
+  background:
+    radial-gradient(
+      circle at 85% 35%,
+      rgba(30, 120, 255, .23),
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at 10% 100%,
+      rgba(40, 190, 230, .12),
+      transparent 35%
+    ),
+    linear-gradient(
+      125deg,
+      #07111f 0%,
+      #10213a 55%,
+      #0b1930 100%
+    );
+
+  border-bottom: 1px solid rgba(70, 160, 255, .2);
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 370px;
+  height: 370px;
+
+  right: 8%;
+  top: 45px;
+
+  border: 1px solid rgba(65, 190, 240, .2);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(65, 190, 240, .035),
+    0 0 0 75px rgba(65, 190, 240, .025),
+    0 0 75px rgba(35, 130, 255, .12);
+}
+
+header h1 {
+  max-width: 760px;
+
+  margin: 0;
+
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 800;
+  letter-spacing: -2.5px;
+  line-height: 1.13;
+}
+
+header p {
+  max-width: 610px;
+
+  margin: 22px 0 30px;
+
+  color: #b3c3d9;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   VERIFICATION INPUT
+   ========================================== */
+
+#f {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  max-width: 690px;
+  padding: 8px;
+
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 14px;
+
+  backdrop-filter: blur(15px);
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: 14px;
+
+  padding: 13px 15px;
+
+  color: var(--ink);
+  background: var(--surface-2);
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+#u {
+  flex: 1;
+  min-width: 190px;
+
+  color: #fff;
+  background: transparent;
+
+  border: 0;
+}
+
+#u::placeholder {
+  color: #a7b7cc;
+}
+
+#f button {
+  padding: 13px 22px;
+}
+
+/* ==========================================
+   CONTENT SECTIONS — LIGHT
+   ========================================== */
+
+section {
+  max-width: 1250px;
+  margin: auto;
+
+  padding: 65px 7%;
+
+  background: var(--bg);
+  color: var(--ink);
+}
+
+section h2 {
+  margin: 0 0 12px;
+
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -.8px;
+}
+
+section > p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+section input {
+  width: min(390px, 100%);
+  margin: 16px 0 20px;
+}
+
+/* ==========================================
+   INTERNSHIP GRID
+   ========================================== */
+
+.grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+
+  gap: 20px;
+}
+
+.card {
+  padding: 23px;
+
+  color: var(--ink);
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(23, 105, 232, .35);
+
+  box-shadow: 0 15px 35px rgba(20, 45, 80, .11);
+}
+
+.card a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==========================================
+   VERIFICATION RESULT
+   ========================================== */
+
+#result {
+  display: none;
+
+  max-width: 700px;
+  margin: 22px 0 0;
+
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  background: #ffffff;
+  color: #142238;
+
+  border: 1px solid #dce6f2;
+  border-radius: 15px;
+}
+
+#result h2 {
+  color: #1769e8;
+}
+
+#result p,
+#result li {
+  color: #53647c;
+  font-size: 14px;
+}
+
+body.dark #result {
+  background: #111f33;
+  color: #f2f6ff;
+  border-color: var(--border);
+}
+
+body.dark #result p,
+body.dark #result li {
+  color: #b4c3d7;
+}
+
+body.dark #result h2 {
+  color: #65cfff;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+   ========================================== */
+
+#notices {
+  padding-bottom: 90px;
+}
+
+/* ==========================================
+   CHATBOT FLOATING BUTTON
+   ========================================== */
+
+#fab {
+  position: fixed;
+  right: 23px;
+  bottom: 22px;
+  z-index: 20;
+
+  padding: 14px 22px;
+
+  color: white;
+  background: linear-gradient(135deg, #1769e8, #3155dc);
+
+  border-radius: 30px;
+
+  box-shadow: 0 8px 25px rgba(23, 105, 232, .3);
+}
+
+/* ==========================================
+   CHATBOT WINDOW — DARK
+   ========================================== */
+
+#chat {
+  display: none;
+
+  position: fixed;
+  right: 20px;
+  bottom: 85px;
+  z-index: 19;
+
+  width: min(380px, 94vw);
+  height: min(540px, 75vh);
+
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 16px;
+
+  color: #f4f7ff;
+  background: #101e32;
+
+  border: 1px solid rgba(65, 170, 235, .25);
+  border-radius: 17px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+
+#chat.open {
+  display: flex;
+}
+
+#chat.big {
+  width: min(750px, 94vw);
+  height: 80vh;
+}
+
+#chat .row {
+  align-items: center;
+}
+
+#chat .row b {
+  color: #fff;
+  font-size: 17px;
+}
+
+#chat select {
+  max-width: 105px;
+  padding: 8px;
+
+  color: #fff;
+  background: #1b2d45;
+
+  border-color: rgba(255,255,255,.1);
+}
+
+#chat button {
+  padding: 9px 12px;
+}
+
+#chat #big,
+#chat #min {
+  background: #20324c;
+  border-color: rgba(255,255,255,.1);
+}
+
+/* CHAT MESSAGES */
+
+#log {
+  flex: 1;
+  overflow-y: auto;
+
+  padding: 10px;
+
+  background: #0a1628;
+  border-radius: 11px;
+}
+
+#log p {
+  width: fit-content;
+  max-width: 88%;
+
+  padding: 10px 14px;
+  margin: 9px 0;
+
+  color: #e0eafa;
+  background: #1c304a;
+
+  border-radius: 12px;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#log p.me {
+  margin-left: auto;
+
+  color: #fff;
+  background: #226ce3;
+}
+
+/* CHAT INPUT */
+
+#c {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#q {
+  flex: 1;
+  min-width: 0;
+
+  color: #fff;
+  background: #1b2d45;
+
+  border-color: rgba(255,255,255,.12);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  nav {
+    padding: 13px 5%;
+    gap: 12px;
+  }
+
+  nav b {
+    font-size: 17px;
+  }
+
+  nav a:first-of-type {
+    margin-left: 0;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  header {
+    min-height: auto;
+    padding: 65px 6%;
+  }
+
+  header::before {
+    right: -190px;
+    top: 100px;
+    opacity: .5;
+  }
+
+  header h1 {
+    font-size: 39px;
+    letter-spacing: -1.5px;
+  }
+
+  header p {
+    font-size: 15px;
+  }
+
+  #f {
+    flex-direction: column;
+  }
+
+  #f input,
+  #f button {
+    width: 100%;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  #fab {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  #chat {
+    right: 3%;
+    bottom: 75px;
+    width: 94%;
+  }
+
+  #chat.big {
+    width: 94%;
+    height: 80vh;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+<nav><b>✅ InternVerify</b><a href="#home">Home</a><a href="#sources">Internships</a><a href="#notices">Notifications</a><button id="theme">Light / Dark</button></nav>
+<header id="home"><h1>Internship Verification System</h1><p>Verify your internship. Build your career. Discover new opportunities.</p>
+<form id="f"><input id="u" placeholder="Paste internship website link" required> <button>Verify internship</button></form>
+<div id="result" class="card"></div></header>
+<section id="sources"><h2>Official internship sources</h2><input id="s" placeholder="Search by name"><p></p><div class="grid" id="list"></div></section>
+<section id="notices"><h2>Government job notifications</h2><p>Sample data only. These are not real notices.</p>
+<div class="grid"><div class="card"><b>SAMPLE: Trainee Assistant</b><p>Example Department · Graduates · Deadline: not real</p></div><div class="card"><b>SAMPLE: Technical Intern</b><p>Example Institute · B.Tech students · Deadline: not real</p></div></div></section>
+<button id="fab">💬 InternAI</button>
+<div id="chat" class="card"><div class="row"><b style="flex:1">InternAI</b><select id="lang"><option>English</option><option>Telugu</option><option>Hindi</option><option>Tamil</option><option>Kannada</option></select><button id="big">⤢</button><button id="min">—</button></div>
+<div id="log"></div><form id="c" class="row"><button type="button" id="mic">🎤</button><input id="q" placeholder="Ask about fees, eligibility…" required><button>Send</button></form></div>
+<script>
+const $=id=>document.getElementById(id), history_=[];
+const el=(box,tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.append(e);return e};
+const post=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.detail);return d};
+$('theme').onclick=()=>document.body.classList.toggle('dark');
+$('fab').onclick=()=>$('chat').classList.toggle('open');$('min').onclick=()=>$('chat').classList.remove('open');$('big').onclick=()=>$('chat').classList.toggle('big');
+$('f').onsubmit=async e=>{e.preventDefault();const box=$('result');box.style.display='block';box.textContent='Reading the page… this can take up to a minute.';
+try{const d=await post('/api/check',{url:$('u').value});box.textContent='';el(box,'h2',d.verdict);el(box,'p','Risk score: '+d.risk+'/100');d.reasons.forEach(t=>el(box,'li',t));d.pages_checked.forEach(p=>el(box,'p','Checked: '+p));
+history_.push({role:'user',content:('I checked '+$('u').value+'. Result: '+d.verdict+'. '+d.reasons.join(' ')).slice(0,3900)})}catch(x){box.textContent=x.message}};
+$('c').onsubmit=async e=>{e.preventDefault();const q=$('q').value;$('q').value='';el($('log'),'p',q).className='me';
+history_.push({role:'user',content:q+'\n(Reply in '+$('lang').value+')'});const w=el($('log'),'p','Typing…');
+try{const d=await post('/api/chat',{messages:history_.slice(-19)});history_.push({role:'assistant',content:d.reply});w.textContent=d.reply}catch(x){history_.pop();w.textContent=x.message}$('log').scrollTop=1e9};
+$('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return el($('log'),'p','Voice input is not supported in this browser.');
+const r=new R();r.lang={English:'en-IN',Telugu:'te-IN',Hindi:'hi-IN',Tamil:'ta-IN',Kannada:'kn-IN'}[$('lang').value];r.onresult=e=>$('q').value=e.results[0][0].transcript;r.start()};
+let all=[];const show=()=>{$('list').textContent='';all.filter(i=>i.name.toLowerCase().includes($('s').value.toLowerCase())).forEach(i=>{const c=el($('list'),'div','');c.className='card';const a=el(c,'a',i.name);a.href=i.url;a.target='_blank';el(c,'p',i.note+(i.fee?' · '+i.fee:''))})};
+$('s').oninput=show;fetch('/api/internships').then(r=>r.json()).then(a=>{all=a;show()});
+</script></html>

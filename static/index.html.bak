@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internship Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Noto Sans',sans-serif;max-width:640px;margin:auto;padding:16px;background:#f4f7fb;color:#14213d}
+input{width:70%;padding:12px;border:2px solid #14213d;font:inherit}
+button{padding:12px 16px;border:0;background:#14213d;color:#fff;font:inherit;cursor:pointer}
+#stamp{display:none;border:5px double;padding:8px 20px;font-size:1.6rem;font-weight:700;transform:rotate(-3deg);margin:20px 0}
+p,li{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>Check before you pay</h1>
+<form id="f"><input id="u" placeholder="Internship website link" required> <button>Check site</button></form>
+<div id="stamp"></div><ul id="why"></ul>
+<h2>Ask in your language</h2>
+<div id="log"></div>
+<form id="c"><input id="q" placeholder="Is there a certificate fee?" required> <button>Send</button></form>
+<h2>Official internship sources</h2><ul id="list"></ul>
+<script>
+const $=id=>document.getElementById(id), history=[];
+const add=(box,tag,text)=>{const e=document.createElement(tag);e.textContent=text;$(box).append(e);return e};
+const post=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.detail);return d};
+$('f').onsubmit=async e=>{e.preventDefault();const s=$('stamp');s.style.display='inline-block';s.style.color='#14213d';s.textContent='Checking…';$('why').textContent='';
+try{const d=await post('/api/check',{url:$('u').value});s.textContent=d.verdict;s.style.color=d.verdict==='Likely genuine'?'#13703a':d.verdict==='Likely fake'?'#b3261e':'#8a5a00';
+d.reasons.concat(d.fee_text,d.pages_checked.map(p=>'Checked: '+p)).forEach(t=>add('why','li',t))}catch(x){s.textContent=x.message}};
+$('c').onsubmit=async e=>{e.preventDefault();const q=$('q').value;$('q').value='';add('log','p','You: '+q);history.push({role:'user',content:q});
+try{const d=await post('/api/chat',{messages:history.slice(-19)});history.push({role:'assistant',content:d.reply});add('log','p','Guide: '+d.reply)}catch(x){history.pop();add('log','p',x.message)}};
+fetch('/api/internships').then(r=>r.json()).then(a=>a.forEach(i=>{const l=add('list','li','');const x=document.createElement('a');x.href=i.url;x.textContent=i.name;l.append(x,': '+i.note)}));
+</script>

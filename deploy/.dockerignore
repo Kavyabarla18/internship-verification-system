@@ -1,0 +1,9 @@
+.env
+.git
+venv
+.venv
+**/__pycache__
+**/*.bak
+**/*.db
+models
+*.pem

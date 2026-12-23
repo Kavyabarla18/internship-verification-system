@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+requests
+beautifulsoup4
+python-whois
+scikit-learn
+pandas
+joblib
+anthropic
+python-dotenv
+xgboost
+pypdf
